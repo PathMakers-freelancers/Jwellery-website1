@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Gilded Aura</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="nav-component.css">
+    <link rel="stylesheet" href="rtl.css">
+</head>
+
+<body class="">
+    <div class="ambient-bg">
+        <div class="ambient-grid"></div>
+    </div>
+
+    <nav class="navbar">
+
+        <!-- Logo -->
+        <a href="index.html" class="nav-logo">
+            Gilded Aura<span class="dot">.</span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="mobile-toggle" aria-label="Menu">☰</button>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu">
+            <div class="mobile-dropdown">
+                <a href="#" class="mobile-nav-link mobile-dropdown-header">Home <svg viewBox="0 0 24 24">
+                        <path d="M7 10l5 5 5-5z" />
+                    </svg></a>
+                <div class="mobile-dropdown-content">
+                    <a href="index.html" class="mobile-sub-link">Home 1</a>
+                    <a href="home-2.html" class="mobile-sub-link">Home 2</a>
+                </div>
+            </div>
+            <a href="about.html" class="mobile-nav-link">About Us</a>
+            <a href="services.html" class="mobile-nav-link">Services</a>
+            <a href="contact.html" class="mobile-nav-link">Contact</a>
+            <div class="mobile-dropdown">
+                <a href="#" class="mobile-nav-link mobile-dropdown-header">Dashboards <svg viewBox="0 0 24 24">
+                        <path d="M7 10l5 5 5-5z" />
+                    </svg></a>
+                <div class="mobile-dropdown-content">
+                    <a href="dashboard-user.html" class="mobile-sub-link">User Dashboard</a>
+                    <a href="dashboard-admin.html" class="mobile-sub-link">Admin Dashboard</a>
+                </div>
+            </div>
+            <a href="login.html" class="mobile-nav-link">Sign In</a>
+            <!-- Mobile Actions -->
+            <div class="mobile-actions">
+                <button class="nav-icon-btn" id="rtlToggleMobile" aria-label="Language">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+                    </svg>
+                </button>
+                <button class="nav-icon-btn" id="themeToggleMobile" aria-label="Toggle Theme">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Center Links -->
+        <div class="nav-center">
+            <div class="nav-item">
+                <button class="nav-link">
+                    HOME
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7 10l5 5 5-5z" />
+                    </svg>
+                </button>
+                <div class="dropdown-menu">
+                    <a href="index.html" class="dropdown-item">Home 1</a>
+                    <a href="home-2.html" class="dropdown-item">Home 2</a>
+                </div>
+            </div>
+
+            <div class="nav-item">
+                <a href="about.html" class="nav-link">ABOUT US</a>
+            </div>
+
+            <div class="nav-item">
+                <a href="services.html" class="nav-link">SERVICES</a>
+            </div>
+
+            <div class="nav-item">
+                <a href="contact.html" class="nav-link">CONTACT</a>
+            </div>
+
+            <div class="nav-item">
+                <button class="nav-link">
+                    DASHBOARDS
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7 10l5 5 5-5z" />
+                    </svg>
+                </button>
+                <div class="dropdown-menu">
+                    <a href="dashboard-user.html" class="dropdown-item">User Dashboard</a>
+                    <a href="dashboard-admin.html" class="dropdown-item">Admin Dashboard</a>
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- Right Icons -->
+        <div class="nav-actions">
+            <a href="login.html" class="btn-login">LOGIN</a>
+            <button class="nav-icon-btn" id="rtlToggle" aria-label="Language">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+                </svg>
+            </button>
+            <button class="nav-icon-btn" id="themeToggle" aria-label="Toggle Theme">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Architectural Contact Hero -->
+    <section class="page-hero"
+        style="background: var(--bg-1); min-height: 80vh; display: flex; align-items: center; position: relative; overflow: hidden;">
+        <div style="position: absolute; inset: 0; z-index: 1;">
+            <img src="assets/contact_minimalist.png" alt="Gilded Aura Concierge" class="hero-image-adj"
+                style="width: 100%; height: 100%; object-fit: cover;">
+            <div class="hero-overlay-h"></div>
+            <div class="hero-overlay-v"></div>
+        </div>
+
+        <div class="container hero-content-mobile" style="position: relative; z-index: 2;">
+            <span
+                style="color: var(--primary-1); font-weight: 700; text-transform: uppercase; letter-spacing: 0.3em; font-size: 0.75rem; margin-bottom: 2rem; display: block;">Concierge
+                Services</span>
+            <h1 class="display-text" style="font-size: clamp(2.5rem, 8vw, 8rem); line-height: 1; margin: 0;">Private
+                <br><span class="display-thin">Viewing.</span>
+            </h1>
+            <p
+                style="margin-top: 3rem; font-size: 1.1rem; color: var(--text-muted); max-width: 600px; line-height: 1.8;">
+                Operated with absolute discretion. Reach our global design teams for bespoke commissions and
+                private collection consultations across any region.
+            </p>
+        </div>
+    </section>
+
+    <section class="section-premium">
+        <div class="container">
+            <div class="res-grid-3">
+                <!-- Info Side -->
+                <div style="grid-column: span 1;">
+                    <div class="glass-card" style="margin-bottom: 2rem; border-left: 3px solid var(--primary-1);">
+                        <h3 style="margin-bottom: 1rem;">Main Atelier</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 0.5rem;">100 Jewel Lane, Suite 500</p>
+                        <p style="color: var(--text-muted);">New York, NY 10001</p>
+                    </div>
+
+                    <div class="glass-card" style="margin-bottom: 2rem; border-left: 3px solid var(--primary-1);">
+                        <h3 style="margin-bottom: 1rem;">Concierge Inquiries</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 0.5rem;">+1 (212) 555-0800</p>
+                        <p style="color: var(--text-muted);">hello@gildedaura.com</p>
+                    </div>
+
+                    <div class="glass-card" style="border-left: 3px solid var(--primary-1);">
+                        <h3 style="margin-bottom: 1rem;">Global Boutiques</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 0.5rem;">UK: +44 20 7946 0888</p>
+                        <p style="color: var(--text-muted);">APAC: +65 6532 0888</p>
+                    </div>
+                </div>
+
+                <!-- Form Side -->
+                <div class="glass-card" style="grid-column: span 2;">
+                    <form>
+                        <div class="res-grid-2" style="margin-bottom: 2rem;">
+                            <div>
+                                <label
+                                    style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Name</label>
+                                <input type="text"
+                                    style="width: 100%; padding: 1rem; background: var(--bg-secondary); border: 1px solid rgba(56, 189, 248, 0.4); color: var(--text-primary); border-radius: 4px;">
+                            </div>
+                            <div>
+                                <label
+                                    style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Email</label>
+                                <input type="email"
+                                    style="width: 100%; padding: 1rem; background: var(--bg-secondary); border: 1px solid rgba(56, 189, 248, 0.4); color: var(--text-primary); border-radius: 4px;">
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 2rem;">
+                            <label
+                                style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Subject</label>
+                            <input type="text"
+                                style="width: 100%; padding: 1rem; background: var(--bg-secondary); border: 1px solid rgba(56, 189, 248, 0.4); color: var(--text-primary); border-radius: 4px;">
+                        </div>
+                        <div style="margin-bottom: 3rem;">
+                            <label
+                                style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Message</label>
+                            <textarea
+                                style="width: 100%; padding: 1rem; background: var(--bg-secondary); border: 1px solid rgba(56, 189, 248, 0.4); color: var(--text-primary); border-radius: 4px; min-height: 150px;"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-magnetic">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- New Section: Global Offices -->
+    <section class="section-premium">
+        <div class="container">
+            <h2 class="display-text res-title">Global <span class="gold-text">Presence.</span></h2>
+
+            <div class="grid-asymmetric"
+                style="margin-top: 0; gap: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+                <!-- NY -->
+                <div class="glass-card"
+                    style="padding: 2.5rem; border-left: 3px solid var(--primary-1); transition: all 0.3s ease;"
+                    onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='var(--secondary)';"
+                    onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='var(--primary-1)';">
+                    <h3 style="margin-bottom: 0.5rem; font-size: 1.6rem;">New York</h3>
+                    <p
+                        style="color: var(--primary-1); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 1.5rem;">
+                        Americas Atelier</p>
+                    <p style="color: var(--text-muted); line-height: 1.6;">
+                        100 Jewel Lane, Suite 500<br>
+                        New York, NY 10001<br>
+                        <span
+                            style="display: inline-block; margin-top: 1rem; color: var(--text-primary); font-weight: 600;">+1
+                            (212) 555-0800</span>
+                    </p>
+                </div>
+                <!-- London -->
+                <div class="glass-card"
+                    style="padding: 2.5rem; border-left: 3px solid var(--primary-1); transition: all 0.3s ease;"
+                    onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='var(--secondary)';"
+                    onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='var(--primary-1)';">
+                    <h3 style="margin-bottom: 0.5rem; font-size: 1.6rem;">London</h3>
+                    <p
+                        style="color: var(--primary-1); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 1.5rem;">
+                        European Boutique</p>
+                    <p style="color: var(--text-muted); line-height: 1.6;">
+                        1 Bond Street, Level 5<br>
+                        Mayfair, London W1S 3TQ<br>
+                        <span
+                            style="display: inline-block; margin-top: 1rem; color: var(--text-primary); font-weight: 600;">+44
+                            20 7946 0888</span>
+                    </p>
+                </div>
+                <!-- Paris -->
+                <div class="glass-card"
+                    style="padding: 2.5rem; border-left: 3px solid var(--primary-1); transition: all 0.3s ease;"
+                    onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='var(--secondary)';"
+                    onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='var(--primary-1)';">
+                    <h3 style="margin-bottom: 0.5rem; font-size: 1.6rem;">Paris</h3>
+                    <p
+                        style="color: var(--primary-1); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 1.5rem;">
+                        Haute Joaillerie Hub</p>
+                    <p style="color: var(--text-muted); line-height: 1.6;">
+                        15 Place Vendôme<br>
+                        75001 Paris, France<br>
+                        <span
+                            style="display: inline-block; margin-top: 1rem; color: var(--text-primary); font-weight: 600;">+33
+                            1 42 61 08 88</span>
+                    </p>
+                </div>
+                <!-- Singapore -->
+                <div class="glass-card"
+                    style="padding: 2.5rem; border-left: 3px solid var(--primary-1); transition: all 0.3s ease;"
+                    onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='var(--secondary)';"
+                    onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='var(--primary-1)';">
+                    <h3 style="margin-bottom: 0.5rem; font-size: 1.6rem;">Singapore</h3>
+                    <p
+                        style="color: var(--primary-1); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 1.5rem;">
+                        Asia-Pacific Boutique</p>
+                    <p style="color: var(--text-muted); line-height: 1.6;">
+                        2 Bayfront Ave, Floor 45<br>
+                        Singapore 018972<br>
+                        <span
+                            style="display: inline-block; margin-top: 1rem; color: var(--text-primary); font-weight: 600;">+65
+                            6532 0888</span>
+                    </p>
+                </div>
+                <!-- Dubai -->
+                <div class="glass-card"
+                    style="padding: 2.5rem; border-left: 3px solid var(--primary-1); transition: all 0.3s ease;"
+                    onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='var(--secondary)';"
+                    onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='var(--primary-1)';">
+                    <h3 style="margin-bottom: 0.5rem; font-size: 1.6rem;">Dubai</h3>
+                    <p
+                        style="color: var(--primary-1); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 1.5rem;">
+                        Middle East Salon</p>
+                    <p style="color: var(--text-muted); line-height: 1.6;">
+                        Dubai Mall, Fashion Avenue<br>
+                        Dubai, UAE<br>
+                        <span
+                            style="display: inline-block; margin-top: 1rem; color: var(--text-primary); font-weight: 600;">+971
+                            4 362 0888</span>
+                    </p>
+                </div>
+                <!-- Tokyo -->
+                <div class="glass-card"
+                    style="padding: 2.5rem; border-left: 3px solid var(--primary-1); transition: all 0.3s ease;"
+                    onmouseover="this.style.transform='translateY(-10px)'; this.style.borderColor='var(--secondary)';"
+                    onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='var(--primary-1)';">
+                    <h3 style="margin-bottom: 0.5rem; font-size: 1.6rem;">Tokyo</h3>
+                    <p
+                        style="color: var(--primary-1); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 1.5rem;">
+                        East Asia Boutique</p>
+                    <p style="color: var(--text-muted); line-height: 1.6;">
+                        Ginza 6, Chuo City<br>
+                        Tokyo 104-0061<br>
+                        <span
+                            style="display: inline-block; margin-top: 1rem; color: var(--text-primary); font-weight: 600;">+81
+                            3 5771 0888</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Global Stats Bar -->
+            <div class="responsive-grid-4"
+                style="margin-top: 4rem; padding: 2rem; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid var(--border-glass);">
+                <div style="text-align: center;">
+                    <span style="display: block; font-size: 2rem; font-weight: 800; color: var(--primary-1);">15+</span>
+                    <span
+                        style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Global
+                        Ateliers</span>
+                </div>
+                <div style="text-align: center;">
+                    <span
+                        style="display: block; font-size: 2rem; font-weight: 800; color: var(--primary-1);">200+</span>
+                    <span
+                        style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Master
+                        Artisans</span>
+                </div>
+                <div style="text-align: center;">
+                    <span style="display: block; font-size: 2rem; font-weight: 800; color: var(--primary-1);">40+</span>
+                    <span
+                        style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Awards
+                        Won</span>
+                </div>
+                <div style="text-align: center;">
+                    <span
+                        style="display: block; font-size: 2rem; font-weight: 800; color: var(--primary-1);">24/7</span>
+                    <span
+                        style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">Concierge
+                        Support</span>
+                </div>
+            </div>
+
+            <div
+                style="margin-top: 4rem; height: 600px; background: #0a0f1d; border: 1px solid var(--border-glass); border-radius: 12px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,0.5);">
+                <!-- Premium Map -->
+                <div
+                    style="position: absolute; inset: 0; opacity: 0.8; background-image: url('assets/global_network_map.png'); background-size: cover; background-position: center; filter: brightness(0.8);">
+                </div>
+                <div
+                    style="position: absolute; inset: 0; background: radial-gradient(circle at center, transparent, rgba(10, 15, 29, 0.8));">
+                </div>
+
+                <!-- Map Pointers (Visual only) -->
+                <div
+                    style="position: absolute; top: 35%; left: 25%; width: 12px; height: 12px; background: var(--primary-1); border-radius: 50%; box-shadow: 0 0 20px var(--primary-1); animation: mapPulse 2s infinite;">
+                </div>
+                <div
+                    style="position: absolute; top: 30%; left: 48%; width: 10px; height: 10px; background: var(--primary-1); border-radius: 50%; box-shadow: 0 0 15px var(--primary-1); animation: mapPulse 2s infinite 0.5s;">
+                </div>
+                <div
+                    style="position: absolute; top: 65%; left: 75%; width: 10px; height: 10px; background: var(--primary-1); border-radius: 50%; box-shadow: 0 0 15px var(--primary-1); animation: mapPulse 2s infinite 1s;">
+                </div>
+
+                <p
+                    style="position: relative; z-index: 1; color: #fff; letter-spacing: 4px; font-weight: 700; text-transform: uppercase; background: rgba(0,0,0,0.5); padding: 1rem 2rem; border-radius: 4px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);">
+                    Global Operations Network
+                </p>
+            </div>
+
+            <style>
+                @keyframes mapPulse {
+                    0% {
+                        transform: scale(1);
+                        opacity: 1;
+                    }
+
+                    100% {
+                        transform: scale(3);
+                        opacity: 0;
+                    }
+                }
+            </style>
+            <!-- Expanded Content: International Desks -->
+            <div style="margin-top: 6rem;">
+                <h3
+                    style="font-family: var(--font-display); font-size: 2.2rem; margin-bottom: 3.5rem; text-align: center;">
+                    Specialized <span class="gold-text">Design Ateliers.</span></h3>
+                <div class="res-grid-3">
+                    <div class="glass-card"
+                        style="padding: 2.5rem; background: rgba(197, 160, 89, 0.05); border-top: 1px solid var(--primary-1);">
+                        <h4
+                            style="color: var(--primary-1); margin-bottom: 1.2rem; letter-spacing: 2px; font-family: var(--font-display); font-size: 1.4rem;">
+                            India Atelier</h4>
+                        <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;">Leading strategic
+                            gemstone sourcing and ethical procurement from the heart of the Indian subcontinent.</p>
+                        <div style="margin-top: 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <span
+                                style="font-size: 0.7rem; padding: 4px 10px; border: 1px solid var(--border-glass); border-radius: 20px; color: var(--text-primary);">GEMS</span>
+                            <span
+                                style="font-size: 0.7rem; padding: 4px 10px; border: 1px solid var(--border-glass); border-radius: 20px; color: var(--text-primary);">ETHICAL</span>
+                            <span
+                                style="font-size: 0.7rem; padding: 4px 10px; border: 1px solid var(--border-glass); border-radius: 20px; color: var(--text-primary);">DESIGN</span>
+                        </div>
+                    </div>
+                    <div class="glass-card"
+                        style="padding: 2.5rem; background: rgba(197, 160, 89, 0.05); border-top: 1px solid var(--primary-1);">
+                        <h4
+                            style="color: var(--primary-1); margin-bottom: 1.2rem; letter-spacing: 2px; font-family: var(--font-display); font-size: 1.4rem;">
+                            China Hub</h4>
+                        <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;">Expert craftsmanship
+                            for
+                            bespoke jade and oriental-inspired high jewelry collections.
+                        </p>
+                        <div style="margin-top: 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <span
+                                style="font-size: 0.7rem; padding: 4px 10px; border: 1px solid var(--border-glass); border-radius: 20px; color: var(--text-primary);">JADE</span>
+                            <span
+                                style="font-size: 0.7rem; padding: 4px 10px; border: 1px solid var(--border-glass); border-radius: 20px; color: var(--text-primary);">CRAFT</span>
+                            <span
+                                style="font-size: 0.7rem; padding: 4px 10px; border: 1px solid var(--border-glass); border-radius: 20px; color: var(--text-primary);">BESPOKE</span>
+                        </div>
+                    </div>
+                    <div class="glass-card"
+                        style="padding: 2.5rem; background: rgba(197, 160, 89, 0.05); border-top: 1px solid var(--primary-1);">
+                        <h4
+                            style="color: var(--primary-1); margin-bottom: 1.2rem; letter-spacing: 2px; font-family: var(--font-display); font-size: 1.4rem;">
+                            LatAm Group</h4>
+                        <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;">Specialized support
+                            for emerald sourcing and artisan collaboration across Colombia and Brazil.</p>
+                        <div style="margin-top: 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <span
+                                style="font-size: 0.7rem; padding: 4px 10px; border: 1px solid var(--border-glass); border-radius: 20px; color: var(--text-primary);">EMERALDS</span>
+                            <span
+                                style="font-size: 0.7rem; padding: 4px 10px; border: 1px solid var(--border-glass); border-radius: 20px; color: var(--text-primary);">ARTISAN</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Capabilities Detail (Brighter version) -->
+            <div class="dominance-section"
+                style="margin-top: clamp(3rem, 10vw, 6rem); padding: clamp(1.5rem, 5vw, 4rem); background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(197, 160, 89, 0.08)); border-radius: 12px; border: 1px solid var(--primary-1); position: relative; overflow: hidden; box-shadow: 0 20px 80px rgba(197, 160, 89, 0.1);">
+                <!-- Decorative Glow -->
+                <div
+                    style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(197, 160, 89, 0.1) 0%, transparent 70%); pointer-events: none;">
+                </div>
+
+                <div class="res-grid-2" style="align-items: center; position: relative; z-index: 1;">
+                    <div>
+                        <h3 style="font-size: 2.5rem; margin-bottom: 2rem;">Artistic <span
+                                class="gold-text">Dominance.</span></h3>
+                        <p
+                            style="color: var(--text-main); margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.8; font-weight: 500;">
+                            Our global network operates as a single integrated unit. We don't just bridge markets; we
+                            redefine the speed of international jewelry delivery.
+                        </p>
+                        <ul style="list-style: none; padding: 0;">
+                            <li
+                                style="margin-bottom: 1.2rem; display: flex; align-items: center; gap: 1rem; color: var(--text-main);">
+                                <div
+                                    style="width: 24px; height: 24px; background: rgba(197, 160, 89, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--primary-1);">
+                                    <i class="fas fa-check" style="color: var(--primary-1); font-size: 0.7rem;"></i>
+                                </div>
+                                Unified Global IT & Secure Comms
+                            </li>
+                            <li
+                                style="margin-bottom: 1.2rem; display: flex; align-items: center; gap: 1rem; color: var(--text-main);">
+                                <div
+                                    style="width: 24px; height: 24px; background: rgba(197, 160, 89, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--primary-1);">
+                                    <i class="fas fa-check" style="color: var(--primary-1); font-size: 0.7rem;"></i>
+                                </div>
+                                Follow-the-Sun Operational Model
+                            </li>
+                            <li
+                                style="margin-bottom: 1.2rem; display: flex; align-items: center; gap: 1rem; color: var(--text-main);">
+                                <div
+                                    style="width: 24px; height: 24px; background: rgba(197, 160, 89, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--primary-1);">
+                                    <i class="fas fa-check" style="color: var(--primary-1); font-size: 0.7rem;"></i>
+                                </div>
+                                Multi-Jurisdictional Task Forces
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="res-grid-2">
+                        <div class="glass-card"
+                            style="text-align: center; padding: 2.5rem; background: rgba(255,255,255,0.05); border: 1px solid var(--primary-1);">
+                            <h5
+                                style="color: var(--primary-1); font-size: 2.2rem; margin-bottom: 0.5rem; font-weight: 800;">
+                                50+</h5>
+                            <p
+                                style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-main); letter-spacing: 1px;">
+                                Master Jewelers</p>
+                        </div>
+                        <div class="glass-card"
+                            style="text-align: center; padding: 2.5rem; background: rgba(255,255,255,0.05); border: 1px solid var(--primary-1);">
+                            <h5
+                                style="color: var(--primary-1); font-size: 2.2rem; margin-bottom: 0.5rem; font-weight: 800;">
+                                100%</h5>
+                            <p
+                                style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-main); letter-spacing: 1px;">
+                                Ethical Traceability</p>
+                        </div>
+                        <div class="glass-card"
+                            style="text-align: center; padding: 2.5rem; background: rgba(255,255,255,0.05); border: 1px solid var(--primary-1);">
+                            <h5
+                                style="color: var(--primary-1); font-size: 2.2rem; margin-bottom: 0.5rem; font-weight: 800;">
+                                10+</h5>
+                            <p
+                                style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-main); letter-spacing: 1px;">
+                                Global Boutiques</p>
+                        </div>
+                        <div class="glass-card"
+                            style="text-align: center; padding: 2.5rem; background: rgba(255,255,255,0.05); border: 1px solid var(--primary-1);">
+                            <h5
+                                style="color: var(--primary-1); font-size: 2.2rem; margin-bottom: 0.5rem; font-weight: 800;">
+                                $500M+</h5>
+                            <p
+                                style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-main); letter-spacing: 1px;">
+                                Gems Procured</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </section>
+
+    <!-- New Section: Consultation Process -->
+    <section class="section-premium" style="background: var(--bg-1); padding: 4rem 5%;">
+        <div class="container">
+            <h2 class="display-text" style="font-size: 3rem; text-align: center; margin-bottom: 4rem;">The Engagement
+                <span class="gold-text">Process.</span>
+            </h2>
+
+            <div class="res-grid-3">
+                <div>
+                    <div
+                        style="width: 4rem; height: 4rem; background: var(--surface-glass); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem auto; border: 1px solid var(--primary-1); color: var(--primary-1); font-weight: 700; font-size: 1.5rem;">
+                        1</div>
+                    <h3 style="margin-bottom: 1rem;">Initial Inquiry</h3>
+                    <p style="color: var(--text-muted);">Submit your case details via our secure form. Our intake team
+                        reviews all submissions within 24 hours.</p>
+                </div>
+                <div>
+                    <div
+                        style="width: 4rem; height: 4rem; background: var(--surface-glass); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem auto; border: 1px solid var(--primary-1); color: var(--primary-1); font-weight: 700; font-size: 1.5rem;">
+                        2</div>
+                    <h3 style="margin-bottom: 1rem;">Conflict Check</h3>
+                    <p style="color: var(--text-muted);">We perform a rigorous conflict of interest check to ensure we
+                        can ethically advocate for your position.</p>
+                </div>
+                <div>
+                    <div
+                        style="width: 4rem; height: 4rem; background: var(--surface-glass); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem auto; border: 1px solid var(--primary-1); color: var(--primary-1); font-weight: 700; font-size: 1.5rem;">
+                        3</div>
+                    <h3 style="margin-bottom: 1rem;">Strategy Session</h3>
+                    <p style="color: var(--text-muted);">Meet with a senior partner to outline preliminary strategies
+                        and fee structures tailored to your needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Design Journey (New Section) -->
+    <section class="section-premium" style="background: var(--bg-1); padding: 4rem 5%;">
+        <div class="container" style="padding-bottom: 2rem;">
+            <h2 class="display-text" style="font-size: 3rem; text-align: center; margin-bottom: 1rem;">The Design
+                <span class="gold-text">Journey.</span>
+            </h2>
+
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; text-align: center;">
+                <div style="flex: 1; min-width: 250px;">
+                    <div
+                        style="font-size: 2rem; color: var(--primary-1); margin-bottom: 1rem; border: 1px solid var(--primary-1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        1</div>
+                    <h3 style="margin-bottom: 1rem;">Initial Inquiry</h3>
+                    <p style="color: var(--text-muted);">Submit your details via our secure form. Our concierge team
+                        reviews all requests within 4 hours.</p>
+                </div>
+                <div style="flex: 1; min-width: 250px; position: relative;">
+                    <div
+                        style="font-size: 2rem; color: var(--primary-1); margin-bottom: 1rem; border: 1px solid var(--primary-1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        2</div>
+                    <h3 style="margin-bottom: 1rem;">Vision Consultation</h3>
+                    <p style="color: var(--text-muted);">Meet with a designer to discuss your aesthetic preferences
+                        and gemstone requirements.</p>
+                </div>
+                <div style="flex: 1; min-width: 250px;">
+                    <div
+                        style="font-size: 2rem; color: var(--primary-1); margin-bottom: 1rem; border: 1px solid var(--primary-1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        3</div>
+                    <h3 style="margin-bottom: 1rem;">Gem Search</h3>
+                    <p style="color: var(--text-muted);">Our gemologists source the perfect stones from our global
+                        ethical network for your approval.</p>
+                </div>
+                <div style="flex: 1; min-width: 250px;">
+                    <div
+                        style="font-size: 2rem; color: var(--primary-1); margin-bottom: 1rem; border: 1px solid var(--primary-1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        4</div>
+                    <h3 style="margin-bottom: 1rem;">Creation</h3>
+                    <p style="color: var(--text-muted);">Artisan crafting of your bespoke masterpiece, followed by
+                        white-glove delivery.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ (Expanded Section) -->
+    <section class="section-premium" style="background: var(--bg-1); padding: 4rem 5%;">
+        <div class="container">
+            <h2 class="display-text" style="font-size: 3rem; text-align: center; margin-bottom: 4rem;">Client <span
+                    class="gold-text">FAQ.</span></h2>
+
+            <div class="res-grid-2">
+                <!-- Column 1 -->
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div class="glass-card" style="padding: 2rem;">
+                        <h4 style="color: var(--primary-1); margin-bottom: 1rem;">What is your typical lead time?
+                        </h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Bespoke commissions typically require
+                            6-12 weeks from design approval, depending on the complexity and gemstone availability.</p>
+                    </div>
+                    <div class="glass-card" style="padding: 2rem;">
+                        <h4 style="color: var(--primary-1); margin-bottom: 1rem;">Do you offer insured shipping?
+                        </h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Yes, we provide fully insured, global
+                            white-glove delivery for all high jewelry acquisitions through our secure logistics
+                            partners.</p>
+                    </div>
+                </div>
+                <!-- Column 2 -->
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div class="glass-card" style="padding: 2rem;">
+                        <h4 style="color: var(--primary-1); margin-bottom: 1rem;">How can I verify gemstone
+                            authenticity?</h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">All Gilded Aura gems are accompanied
+                            by GIA or equivalent international certification and a detailed Gilded Aura provenance
+                            report.</p>
+                    </div>
+                    <div class="glass-card" style="padding: 2rem;">
+                        <h4 style="color: var(--primary-1); margin-bottom: 1rem;">Can you remodel existing heirlooms?
+                        </h4>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Absolutely. Our Restoration Atelier
+                            specializes in reimagining vintage pieces while preserving their sentimental and historical
+                            value.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Section: Department Directory -->
+    <section class="section-premium">
+        <div class="container">
+            <h2 class="display-text res-title" style="margin-bottom: 4rem;">Global <span
+                    class="gold-text">Directory.</span></h2>
+            <div class="res-grid-3" style="margin-top: 0;">
+                <div class="glass-card" style="padding: 2.5rem; border-top: 1px solid var(--primary-1);">
+                    <h3 style="margin-bottom: 1.5rem;">Media & Press</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem;">For all journalistic
+                        inquiries and collection preview requests.</p>
+                    <a href="mailto:press@gildedaura.com"
+                        style="color: var(--primary-1); text-decoration: none; font-weight: 600;">press@gildedaura.com</a>
+                </div>
+                <div class="glass-card" style="padding: 2.5rem; border-top: 1px solid var(--primary-1);">
+                    <h3 style="margin-bottom: 1.5rem;">Artisan Careers</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem;">Join our elite global
+                        team of master jewelers and design specialists.</p>
+                    <a href="mailto:talent@gildedaura.com"
+                        style="color: var(--primary-1); text-decoration: none; font-weight: 600;">talent@gildedaura.com</a>
+                </div>
+                <div class="glass-card" style="padding: 2.5rem; border-top: 1px solid var(--primary-1);">
+                    <h3 style="margin-bottom: 1.5rem;">Billing & Concierge</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem;">For queries related to
+                        acquisition payments, insurance, and valuations.</p>
+                    <a href="mailto:finance@gildedaura.com"
+                        style="color: var(--primary-1); text-decoration: none; font-weight: 600;">finance@gildedaura.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    </section>
+
+
+
+    <!-- Unified Premium Footer -->
+    <footer class="footer-premium">
+        <div class="container footer-grid">
+            <!-- Brand Column -->
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">Gilded Aura<span class="gold-text">.</span></a>
+                <p>Curating sophisticated jewelry for the world's most discerning collectors. Global presence,
+                    unyielding artistry.</p>
+            </div>
+
+            <!-- Links Column -->
+            <div class="footer-col">
+                <h4>House</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Column -->
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <div class="footer-info">
+                    <strong>Atelier Headquarters</strong>
+                    100 Jewel Lane, Suite 500<br>New York, NY 10001
+                    <strong>Inquiries</strong>
+                    +1 (212) 555-0800<br>hello@gildedaura.com
+                </div>
+            </div>
+
+            <!-- Newsletter Column -->
+            <div class="footer-col footer-newsletter">
+                <h4>Stay Inspired</h4>
+                <p>Subscribe to our jewelry briefing.</p>
+                <form class="footer-form">
+                    <input type="email" placeholder="Email Address" required>
+                    <button type="submit">&rarr;</button>
+                </form>
+                <div class="footer-social">
+                    <a href="#" aria-label="LinkedIn">
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="container footer-bottom">
+            <div class="footer-copyright">© Received by pathmakers 2026</div>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Restoration Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        :root {
+            --bg-1-rgb: 2, 6, 23;
+        }
+
+        .light-theme {
+            --bg-1-rgb: 255, 255, 255;
+        }
+
+        .hero-image-adj {
+            filter: brightness(0.5) contrast(1.1);
+            transition: filter 0.5s ease;
+        }
+
+        .light-theme .hero-image-adj {
+            filter: brightness(0.9) contrast(0.8) grayscale(0.2);
+        }
+
+        .hero-overlay-h {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, var(--bg-1) 20%, transparent 80%);
+            z-index: 1;
+        }
+
+        .hero-overlay-v {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--bg-1) 5%, transparent 40%);
+            z-index: 1;
+        }
+
+        .hero-content-mobile {
+            text-shadow: 0 2px 10px var(--bg-1);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content-mobile {
+                text-align: center !important;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 2rem;
+                background: rgba(var(--bg-1-rgb, 2, 6, 23), 0.4);
+                backdrop-filter: blur(10px);
+                padding: 2rem;
+                border-radius: 12px;
+                margin: 0 1rem;
+            }
+
+            .hero-overlay-h {
+                background: linear-gradient(to bottom, var(--bg-1) 0%, transparent 50%, var(--bg-1) 100%);
+            }
+
+            .dominance-section {
+                text-align: center;
+            }
+
+            .dominance-section h3 {
+                font-size: 2rem !important;
+                margin-bottom: 1.5rem !important;
+            }
+
+            .dominance-section p {
+                font-size: 1rem !important;
+                margin-bottom: 2rem !important;
+            }
+
+            .dominance-section ul {
+                display: inline-block;
+                text-align: left;
+                margin-bottom: 3rem;
+            }
+
+            .dominance-section .res-grid-2 {
+                gap: 1.2rem !important;
+            }
+
+            /* Existing mobile styles below */
+            .hero-content-mobile .display-text {
+                text-align: center !important;
+                margin-bottom: 1.5rem !important;
+            }
+
+            .hero-content-mobile p {
+                margin-top: 1rem !important;
+                text-align: center !important;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+    </style>
+    <script src="main.js"></script>
+</body>
+
+</html>
