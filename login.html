@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Gilded Aura</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/gem_icon.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: var(--bg-1);
+            margin: 0;
+            padding: 20px;
+            overflow: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .mesh-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 1) 0%, rgba(3, 1, 2, 1) 100%);
+            overflow: hidden;
+        }
+
+        /* Animated Blobs for Premium Feel */
+        .blob {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(197, 160, 89, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: move 20s infinite alternate;
+        }
+
+        .blob-1 {
+            top: -200px;
+            left: -200px;
+            animation-duration: 25s;
+        }
+
+        .blob-2 {
+            bottom: -200px;
+            right: -200px;
+            animation-duration: 30s;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.05) 0%, transparent 70%);
+        }
+
+        @keyframes move {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(100px, 100px) scale(1.2);
+            }
+        }
+
+        .login-wrapper {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+            z-index: 10;
+        }
+
+        .login-card {
+            width: 95%;
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 4rem 3.5rem;
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.8),
+                        inset 0 0 80px rgba(255, 255, 255, 0.02);
+            /* Removed position and z-index, now handled by .login-wrapper */
+            animation: cardEntrance 1s cubic-bezier(0.19, 1, 0.22, 1);
+            text-align: center; /* Ensure internal text centering */
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            text-align: left; /* Keep labels left-aligned within centered card */
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 1.2rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            box-sizing: border-box;
+            margin-bottom: 2rem;
+            font-family: inherit;
+        }
+
+        .auth-input:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--primary-1);
+            outline: none;
+            box-shadow: 0 0 20px rgba(197, 160, 89, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .brand-logo {
+            text-align: center;
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--primary-metallic);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--primary-1);
+            color: #000;
+            border: none;
+            padding: 1.25rem;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.4s var(--ease-out-expo);
+            box-shadow: 0 10px 30px rgba(197, 160, 89, 0.3);
+            margin-top: 1rem;
+            font-family: inherit;
+        }
+
+        .btn-submit:hover {
+            background: #fff;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(197, 160, 89, 0.4);
+        }
+
+        .forgot-link {
+            display: block;
+            text-align: right;
+            font-size: 0.8rem;
+            color: var(--primary-1);
+            text-decoration: none;
+            margin-top: -1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .forgot-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.3);
+            margin: 2.5rem 0;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .divider:not(:empty)::before {
+            margin-right: 1.5rem;
+        }
+
+        .divider:not(:empty)::after {
+            margin-left: 1.5rem;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .social-btn {
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary-1);
+            transform: translateY(-3px);
+        }
+
+        /* Light Theme Overrides */
+        body.light-theme .mesh-bg {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        body.light-theme .blob {
+            background: radial-gradient(circle, rgba(197, 160, 89, 0.15) 0%, transparent 70%);
+        }
+
+        body.light-theme .login-card {
+            background: #ffffff;
+            border-color: rgba(0, 0, 0, 0.15);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-theme h2 {
+            color: #0f172a !important;
+        }
+
+        body.light-theme .auth-label {
+            color: rgba(0, 0, 0, 0.6);
+        }
+
+        body.light-theme .auth-input {
+            background: #ffffff;
+            border-color: rgba(0, 0, 0, 0.2);
+            color: #0f172a;
+        }
+
+        body.light-theme .auth-input:focus {
+            border-color: var(--primary-1);
+            background: #fff;
+        }
+
+        body.light-theme .btn-submit {
+            background: #0f172a;
+            color: #ffffff !important;
+        }
+
+        body.light-theme .btn-submit:hover {
+            background: var(--primary-1);
+        }
+
+        body.light-theme .divider {
+            color: rgba(0, 0, 0, 0.4);
+        }
+
+        body.light-theme .divider::before, 
+        body.light-theme .divider::after {
+            border-bottom-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-theme .social-btn {
+            background: #fff;
+            border-color: rgba(0, 0, 0, 0.1);
+            color: #0f172a;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        body.light-theme .forgot-link,
+        body.light-theme p {
+            color: rgba(0, 0, 0, 0.6) !important;
+        }
+
+        body.light-theme .forgot-link:hover {
+            color: var(--primary-1) !important;
+        }
+    </style>
+</head>
+
+<body class="login-page">
+    <div class="mesh-bg"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="login-wrapper">
+        <div class="login-card">
+            <a href="index.html" class="brand-logo">Gilded Aura.</a>
+
+            <h2
+                style="text-align: center; margin-bottom: 0.5rem; color: #fff; font-size: 1.8rem; font-family: var(--font-display);">
+                Access the Atelier</h2>
+            <p style="text-align: center; color: rgba(255, 255, 255, 0.6); margin-bottom: 3rem; font-size: 0.9rem;">The
+                house awaits your return.</p>
+
+            <form>
+                <div>
+                    <label class="auth-label">Email Key</label>
+                    <input type="email" class="auth-input" placeholder="identity@atelier.com" required>
+                </div>
+
+                <div>
+                    <label class="auth-label">Access Code</label>
+                    <input type="password" class="auth-input" placeholder="••••••••" required>
+                </div>
+
+                <a href="#" class="forgot-link">Forgotten Access Code?</a>
+
+                <button type="submit" class="btn-submit">Authenticate</button>
+            </form>
+
+            <div class="divider">Signature Access</div>
+
+            <div class="social-grid">
+                <button type="button" class="social-btn" aria-label="Google">
+                    <i class="fab fa-google"></i>
+                </button>
+                <button type="button" class="social-btn" aria-label="Apple">
+                    <i class="fab fa-apple"></i>
+                </button>
+                <button type="button" class="social-btn" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </button>
+            </div>
+
+            <p style="text-align: center; margin-top: 3rem; color: rgba(255, 255, 255, 0.5); font-size: 0.85rem;">
+                New to the House? <a href="signup.html"
+                    style="color: var(--primary-1); text-decoration: none; font-weight: 700;">Request Membership</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

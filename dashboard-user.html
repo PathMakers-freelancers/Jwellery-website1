@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Gilded Aura</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="nav-component.css">
+    <link rel="stylesheet" href="rtl.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Dashboard Specific Adjustments */
+        /* Force Navbar to be full width and aligned on Dashboard */
+        .navbar {
+            width: 100% !important;
+            max-width: none !important;
+            left: 0 !important;
+            transform: none !important;
+            border-radius: 0 !important;
+            top: 0 !important;
+            height: 80px !important;
+            padding-left: 0 !important;
+            padding-right: 1.5rem !important;
+            /* Balanced for mobile */
+            background: var(--bg-1) !important;
+            border-bottom: 1px solid var(--border-glass) !important;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+            display: flex !important;
+            justify-content: flex-start !important;
+            /* Align start for left bars + logo */
+            align-items: center !important;
+            z-index: 1100 !important;
+            position: fixed !important;
+        }
+
+        .nav-brand-container {
+            display: flex;
+            align-items: center;
+            width: 260px;
+            /* Matches sidebar hover width */
+            padding-left: 2rem;
+            /* Aligns with sidebar content padding */
+        }
+
+        /* Hide redundant login button on desktop dashboard, show on mobile via global CSS */
+        @media (min-width: 1025px) {
+            .dashboard-nav .btn-login {
+                display: none !important;
+            }
+        }
+
+        .dashboard-layout {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            /* Offset for fixed navbar REMOVED */
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: block !important;
+        }
+
+        .dashboard-container {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: block !important;
+        }
+
+        .dashboard-wrapper {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            padding: 0 0 0 80px !important;
+            /* Reserved space for fixed sidebar icons Only */
+            min-height: 100vh;
+            display: block !important;
+            position: relative !important;
+        }
+
+        /* REFINED TOP DASHBOARD NAV */
+        .dashboard-sidebar {
+            width: 100%;
+            height: 60px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: auto;
+            background: rgba(3, 1, 2, 0.95);
+            backdrop-filter: blur(20px);
+            border-right: none;
+            border-bottom: 1px solid var(--border-glass);
+            padding: 0;
+            z-index: 1000;
+            overflow: visible;
+            transition: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-sidebar:hover {
+            width: 100%;
+        }
+
+        /* Light Theme Overrides for Dashboard Sub-Nav */
+        .light-theme .dashboard-sidebar {
+            background: #ffffff !important;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+        }
+
+        .light-theme .sidebar-link.active {
+            background: rgba(0, 0, 0, 0.05) !important;
+            color: var(--primary-1) !important;
+        }
+
+        .sidebar-links {
+            display: flex;
+            flex-direction: row;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            padding: 0 1.8rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            white-space: nowrap;
+            width: auto;
+            height: 100%;
+            position: relative;
+        }
+
+        .sidebar-link::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            top: auto;
+            width: 100%;
+            height: 0;
+            background: var(--primary-metallic);
+            transition: height 0.3s var(--ease-out-expo);
+        }
+
+        .sidebar-link:hover::before,
+        .sidebar-link.active::before {
+            height: 3px;
+        }
+
+        .sidebar-link i {
+            font-size: 1rem;
+            min-width: 20px;
+            text-align: center;
+            color: var(--text-muted);
+            transition: color 0.4s var(--ease-out-expo);
+        }
+
+        .sidebar-link:hover i,
+        .sidebar-link.active i {
+            color: var(--primary-1);
+        }
+
+        .sidebar-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--primary-1) !important;
+        }
+
+        .sidebar-link.active {
+            background: rgba(229, 209, 177, 0.05);
+            color: #fff;
+        }
+
+        .dashboard-content {
+            margin-left: 0 !important;
+            padding: 60px 4rem 8rem 4rem !important;
+            /* 60px subnav */
+            box-sizing: border-box !important;
+            display: block !important;
+            position: relative;
+            z-index: 1;
+            transition: none;
+        }
+
+        .dashboard-sidebar:hover~.dashboard-content {
+            padding-left: 4rem !important;
+        }
+
+        /* Brand Divider */
+        .brand-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--border-glass);
+            margin: 0 1.2rem;
+            display: block;
+        }
+
+        .panel-name {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        .sub-nav-mobile {
+            display: none;
+        }
+
+        /* Responsive Sidebar & Sub-Nav Menu */
+        @media (max-width: 1050px) {
+            .navbar {
+                justify-content: flex-start !important;
+                padding-left: 1.5rem !important;
+                padding-right: 1.5rem !important;
+                height: 70px !important;
+                /* Standard site-wide mobile height */
+                border-bottom: 1px solid var(--border-glass) !important;
+            }
+
+            .dashboard-layout,
+            .dashboard-container {
+                padding-top: 0 !important;
+            }
+
+            .brand-divider {
+                margin: 0 0.8rem;
+            }
+
+            .mobile-sidebar-trigger {
+                display: none !important;
+            }
+
+            .mobile-toggle {
+                display: flex !important;
+                order: 3;
+                background: none;
+                border: none;
+                color: var(--text-main);
+                font-size: 1.8rem;
+                cursor: pointer;
+                margin-left: auto;
+            }
+
+            .nav-brand-container {
+                width: auto !important;
+                flex: none;
+                /* Don't grow so hamburger can be on right */
+            }
+
+            .nav-center {
+                display: none !important;
+            }
+
+            .sub-nav-mobile {
+                position: fixed;
+                top: 0;
+                /* Reduced to match mobile navbar height from nav-component.css REMOVED */
+                left: 0;
+                width: 100%;
+                padding: 0.8rem 1.5rem;
+                background: var(--bg-1);
+                border-bottom: 1px solid var(--border-glass);
+                z-index: 1050;
+                /* Below slide-out but above content */
+                display: flex;
+                align-items: center;
+                backdrop-filter: blur(10px);
+            }
+
+            .menu-pill-btn {
+                background: var(--surface-light);
+                border: 1px solid var(--border-glass);
+                padding: 0.5rem 1rem;
+                border-radius: 6px;
+                color: var(--text-main);
+                font-size: 0.85rem;
+                font-weight: 600;
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                cursor: pointer;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            }
+
+            .dashboard-sidebar {
+                position: fixed !important;
+                top: 0 !important;
+                left: -280px !important;
+                right: auto !important;
+                width: 280px !important;
+                height: 100vh !important;
+                z-index: 5000 !important;
+                transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1) !important;
+                background: var(--bg-1) !important;
+                padding-top: 0 !important;
+                border-right: 1px solid var(--border-glass) !important;
+                display: flex !important;
+                flex-direction: column !important;
+                overflow-x: hidden !important;
+                box-shadow: none !important;
+            }
+
+            .dashboard-sidebar.active {
+                transform: translateX(280px) !important;
+                box-shadow: 20px 0 50px rgba(0, 0, 0, 0.3) !important;
+            }
+
+            .dashboard-wrapper {
+                padding-left: 0 !important;
+            }
+
+            .dashboard-content {
+                margin-left: 0 !important;
+                padding-top: 60px !important;
+                /* 0px nav + 60px subnav */
+                padding-left: 1.5rem !important;
+                padding-right: 1.5rem !important;
+                padding-bottom: 3rem !important;
+            }
+
+            .dashboard-section {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                width: 100% !important;
+                max-width: none !important;
+            }
+
+            .dashboard-container,
+            .dashboard-wrapper {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+
+            .sidebar-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.6);
+                backdrop-filter: blur(5px);
+                z-index: 1999;
+                display: none;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+
+            .sidebar-overlay.active {
+                display: block;
+                opacity: 1;
+            }
+
+
+
+            .sidebar-link i {
+                margin-right: 0.5rem;
+            }
+
+            footer {
+                padding-left: 1.25rem !important;
+                padding-right: 1.25rem !important;
+                margin-left: 0 !important;
+                width: 100% !important;
+            }
+
+            footer .container {
+                grid-template-columns: 1fr !important;
+                text-align: center !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+            }
+
+            footer .container>div {
+                max-width: 100% !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+            }
+
+            footer .container ul {
+                padding: 0 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+            }
+
+            footer [style*="justify-content: space-between"] {
+                justify-content: center !important;
+                text-align: center !important;
+            }
+
+            /* Responsive adjustments for 3D elements */
+            .pie-container {
+                width: 100% !important;
+                height: auto !important;
+                aspect-ratio: auto !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                perspective: none !important;
+                transform-style: flat !important;
+                gap: 1rem;
+            }
+
+            .pie-3d {
+                position: relative !important;
+                top: auto !important;
+                left: auto !important;
+                transform: rotateX(0deg) !important;
+                width: 200px !important;
+                height: 200px !important;
+                margin: 1rem auto !important;
+                order: -1;
+            }
+
+            .chart-label-float {
+                position: relative !important;
+                inset: auto !important;
+                transform: none !important;
+                margin: 0.5rem 0 !important;
+                width: 100% !important;
+                display: block !important;
+            }
+
+            /* Targeted Mobile Stack */
+            .grid-asymmetric,
+            .stats-grid,
+            .res-grid-3,
+            .res-grid-2,
+            .res-grid-4,
+            [style*="grid-template-columns"],
+            .dashboard-section>div[style*="display: flex"] {
+                grid-template-columns: 1fr !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 1.5rem !important;
+                align-items: stretch !important;
+            }
+
+            .dashboard-section>div[style*="display: flex"]:first-child {
+                align-items: flex-start !important;
+                text-align: left !important;
+                margin-bottom: 2rem !important;
+            }
+
+            .dashboard-section>div[style*="display: flex"]:first-child>div {
+                text-align: left !important;
+            }
+
+            /* Table Responsiveness */
+            .dashboard-section .glass-card {
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch;
+                padding: 1.25rem !important;
+                max-width: 100%;
+            }
+
+            .dashboard-section table {
+                min-width: 500px;
+                width: 100%;
+            }
+
+            .dashboard-section table th,
+            .dashboard-section table td {
+                white-space: nowrap;
+                padding: 1rem 0.75rem !important;
+            }
+
+            h1 {
+                font-size: 1.8rem !important;
+            }
+
+            h2 {
+                font-size: 1.6rem !important;
+            }
+
+            /* Calendar Alignment Fix */
+            .calendar-week-header,
+            .calendar-days-grid {
+                grid-template-columns: repeat(7, 1fr) !important;
+                display: grid !important;
+                gap: 0.25rem !important;
+                width: 100% !important;
+            }
+
+            .calendar-week-header>div {
+                font-size: 0.6rem !important;
+                padding: 0 !important;
+            }
+
+            .calendar-days-grid>div {
+                padding: 0.5rem !important;
+                font-size: 0.8rem !important;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body class="user-dashboard-page">
+
+    <div class="orbital-grid"></div>
+    <div class="mesh-bg"></div>
+
+
+
+    <div class="floating-pill floating-actions">
+        <button class="nav-icon-btn" id="rtlToggle" aria-label="Language">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+            </svg>
+        </button>
+        <button class="nav-icon-btn" id="themeToggle" aria-label="Toggle Theme">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z" />
+            </svg>
+        </button>
+    </div>
+
+
+
+    <!-- Sub-Nav Mobile Trigger -->
+    <div class="sub-nav-mobile">
+        <a href="index.html" class="mobile-nav-logo">
+            Gilded Aura<span class="dot">.</span>
+        </a>
+        <button class="menu-pill-btn" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i> Menu
+        </button>
+    </div>
+
+    <div class="dashboard-layout">
+        <div class="dashboard-container">
+            <div class="dashboard-wrapper">
+                <!-- Sidebar Overlay -->
+                <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar">
+                    <div class="sidebar-links">
+                        <a href="index.html" class="sidebar-brand">
+                            Gilded Aura<span class="dot">.</span>
+                        </a>
+                        <a href="#overview" class="sidebar-link active"
+                            onclick="showSection('overview', this); return false;">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                        <a href="#active-matters" class="sidebar-link"
+                            onclick="showSection('active-matters', this); return false;">
+                            <i class="fas fa-gem"></i> Collections
+                        </a>
+                        <a href="#analytics" class="sidebar-link"
+                            onclick="showSection('analytics', this); return false;">
+                            <i class="fas fa-chart-pie"></i> Intelligence
+                        </a>
+                        <a href="#pending-tasks" class="sidebar-link"
+                            onclick="showSection('pending-tasks', this); return false;">
+                            <i class="fas fa-tasks"></i> Milestones
+                        </a>
+                        <a href="#calendar" class="sidebar-link" onclick="showSection('calendar', this); return false;">
+                            <i class="fas fa-calendar-alt"></i> Schedule
+                        </a>
+                        <a href="#documents" class="sidebar-link"
+                            onclick="showSection('documents', this); return false;">
+                            <i class="fas fa-certificate"></i> Certificates
+                        </a>
+                        <a href="#settings" class="sidebar-link" onclick="showSection('settings', this); return false;">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                        <a href="index.html" class="sidebar-link">
+                            <i class="fas fa-sign-out-alt"></i> Exit
+                        </a>
+                    </div>
+                </aside>
+
+                <style>
+                    @media (max-width: 992px) {
+                        .mobile-only-header {
+                            display: block !important;
+                        }
+
+                        .sidebar-link.mobile-only {
+                            display: flex !important;
+                        }
+                    }
+
+                    .sidebar-link.mobile-only {
+                        display: none;
+                    }
+                </style>
+                </aside>
+
+                <!-- Content -->
+                <div class="dashboard-content">
+
+                    <!-- SECTION: OVERVIEW -->
+                    <section id="overview" class="dashboard-section">
+                        <!-- Header -->
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+                            <div>
+                                <h1 style="font-size: 2.5rem; margin: 0;">Welcome back, <span
+                                        class="gold-text">John.</span>
+                                </h1>
+                                <p style="color: var(--text-muted); margin-top: 0.5rem;">Your jewelry portfolio is
+                                    performing
+                                    at peak
+                                    efficiency.</p>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1.5rem;">
+                                <div style="text-align: right;">
+                                    <div
+                                        style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;">
+                                        Account Status</div>
+                                    <div style="color: var(--primary-1); font-weight: 700;">PREMIUM MEMBER</div>
+                                </div>
+                                <div class="profile-icon" style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--primary-1); display: flex; align-items: center; justify-content: center; background: var(--primary-glow); cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden;">
+                                    <i class="fas fa-user-circle" style="font-size: 1.8rem; color: var(--primary-1);"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Top Stats Grid -->
+                        <div class="stats-grid"
+                            style="margin-top: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;">
+                            <div class="glass-card" style="padding: 1.5rem;">
+                                <div
+                                    style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase;">
+                                    Active Collections</div>
+                                <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary-1);">03</div>
+                            </div>
+                            <div class="glass-card" style="padding: 1.5rem;">
+                                <div
+                                    style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase;">
+                                    Certifications</div>
+                                <div style="font-size: 2.5rem; font-weight: 700;">24</div>
+                            </div>
+                            <div class="glass-card" style="padding: 1.5rem;">
+                                <div
+                                    style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase;">
+                                    Collector Rank</div>
+                                <div style="font-size: 2.5rem; font-weight: 700; color: var(--primary-1);">#01</div>
+                            </div>
+                            <div class="glass-card" style="padding: 1.5rem;">
+                                <div
+                                    style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase;">
+                                    Next Private Viewing</div>
+                                <div style="font-size: 1.5rem; font-weight: 700; margin-top: 0.8rem;">AUG 24, 2026</div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="grid-asymmetric"
+                            style="margin-top: 2rem; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                            <div class="glass-card" style="padding: 1.5rem;">
+                                <div
+                                    style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase;">
+                                    Next Private Viewing</div>
+                                <div style="font-size: 1.5rem; font-weight: 700; margin-top: 0.8rem;">AUG 24, 2026</div>
+                            </div>
+                            <div class="glass-card"
+                                style="padding: 1.5rem; background: linear-gradient(135deg, var(--primary-glow), transparent);">
+                                <div
+                                    style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase;">
+                                    Security Level</div>
+                                <div
+                                    style="font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem;">
+                                    <i class="fas fa-shield-alt" style="color: var(--primary-1);"></i> ENCRYPTED
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Analytics Row -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                            <!-- 3D Pie Chart -->
+                            <div class="glass-card"
+                                style="padding: 3rem; display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden;">
+                                <h3 style="align-self: flex-start; margin-bottom: 3rem;">Collection <span
+                                        class="gold-text">Distribution.</span></h3>
+
+                                <div class="pie-container"
+                                    style="position: relative; width: 350px; height: 350px; perspective: 1000px; transform-style: preserve-3d;">
+                                    <!-- The 3D Slices -->
+                                    <div class="pie-3d"
+                                        style="width: 240px; height: 240px; background: conic-gradient(var(--primary-1) 0% 45%, #1e293b 45% 75%, #0f172a 75% 100%); border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotateX(60deg) translateZ(20px); box-shadow: 0 40px 100px rgba(0,0,0,0.6), inset 0 0 40px rgba(255,255,255,0.05); transform-style: preserve-3d;">
+
+                                        <!-- Thickness (Pseudo-3D Side) -->
+                                        <div
+                                            style="position: absolute; inset: 0; border-radius: 50%; background: inherit; filter: brightness(0.6); transform: translateZ(-15px);">
+                                        </div>
+                                        <div
+                                            style="position: absolute; inset: 0; border-radius: 50%; background: inherit; filter: brightness(0.4); transform: translateZ(-30px);">
+                                        </div>
+
+                                        <!-- Depth Slices (Pseudo-3D Shadow) -->
+                                        <div
+                                            style="position: absolute; inset: 0; border-radius: 50%; transform: translateZ(-40px); background: rgba(0,0,0,0.5); filter: blur(15px);">
+                                        </div>
+                                    </div>
+
+                                    <!-- Labels -->
+                                    <div class="chart-label-float"
+                                        style="position: absolute; top: 0; right: 0; transform: translateZ(80px);">
+                                        <div class="glass-card"
+                                            style="padding: 0.8rem 1.2rem; border-color: var(--primary-1); border-width: 2px;">
+                                            <div style="font-size: 1.2rem; font-weight: 800;">45%</div>
+                                            <div style="font-size: 0.7rem; text-transform: uppercase; opacity: 0.7;">
+                                                Bridal</div>
+                                        </div>
+                                    </div>
+                                    <div class="chart-label-float"
+                                        style="position: absolute; bottom: 10%; left: -5%; transform: translateZ(70px);">
+                                        <div class="glass-card" style="padding: 0.8rem 1.2rem;">
+                                            <div style="font-size: 1.2rem; font-weight: 800;">30%</div>
+                                            <div style="font-size: 0.7rem; text-transform: uppercase; opacity: 0.7;">
+                                                High Jewelry
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Legend -->
+                                <div style="margin-top: 3rem; display: flex; gap: 2.5rem;">
+                                    <div style="display: flex; align-items: center; gap: 0.8rem;">
+                                        <div
+                                            style="width: 12px; height: 12px; background: var(--primary-1); border-radius: 2px;">
+                                        </div>
+                                        <span style="font-size: 0.8rem; font-weight: 600;">Bridal</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 0.8rem;">
+                                        <div
+                                            style="width: 12px; height: 12px; background: #1e293b; border-radius: 2px;">
+                                        </div>
+                                        <span style="font-size: 0.8rem; font-weight: 600;">High Jewelry</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 0.8rem;">
+                                        <div
+                                            style="width: 12px; height: 12px; background: #0f172a; border-radius: 2px;">
+                                        </div>
+                                        <span style="font-size: 0.8rem; font-weight: 600;">Bespoke</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recent Activity -->
+                            <div class="glass-card" style="padding: 3rem;">
+                                <h3 style="margin-bottom: 2.5rem;">Recent <span class="gold-text">Milestones.</span>
+                                </h3>
+                                <div style="display: flex; flex-direction: column; gap: 2rem;">
+                                    <div style="display: flex; gap: 1.5rem; align-items: center;">
+                                        <div
+                                            style="width: 45px; height: 45px; background: var(--primary-glow); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-1);">
+                                            <i class="fas fa-file-signature"></i>
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <div style="font-weight: 600; font-size: 1.1rem;">Bespoke Design Approval
+                                            </div>
+                                            <div style="font-size: 0.85rem; color: var(--text-muted);">Collection:
+                                                Aurelius • 2h
+                                                ago</div>
+                                        </div>
+                                        <i class="fas fa-chevron-right" style="opacity: 0.3;"></i>
+                                    </div>
+                                    <div style="display: flex; gap: 1.5rem; align-items: center;">
+                                        <div
+                                            style="width: 45px; height: 45px; background: var(--primary-glow); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-1);">
+                                            <i class="fas fa-coins"></i>
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <div style="font-weight: 600; font-size: 1.1rem;">Appraisal Fee Settled
+                                            </div>
+                                            <div style="font-size: 0.85rem; color: var(--text-muted);">Amount:
+                                                $2,450.00 • 1d ago</div>
+                                        </div>
+                                        <i class="fas fa-chevron-right" style="opacity: 0.3;"></i>
+                                    </div>
+                                    <div style="display: flex; gap: 1.5rem; align-items: center;">
+                                        <div
+                                            style="width: 45px; height: 45px; background: var(--primary-glow); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-1);">
+                                            <i class="fas fa-gavel"></i>
+                                        </div>
+                                        <div style="flex: 1;">
+                                            <div style="font-weight: 600; font-size: 1.1rem;">Gemstone Provenance
+                                                Verified
+                                            </div>
+                                            <div style="font-size: 0.85rem; color: var(--text-muted);">Collection:
+                                                Global
+                                                Heritage • 3d ago</div>
+                                        </div>
+                                        <i class="fas fa-chevron-right" style="opacity: 0.3;"></i>
+                                    </div>
+                                </div>
+                                <button class="btn-magnetic"
+                                    style="margin-top: 3rem; width: 100%; height: 50px; font-size: 0.9rem; display: flex; align-items: center; justify-content: center;">VIEW
+                                    FULL HISTORY</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION: ACTIVE MATTERS -->
+                    <section id="active-matters" class="dashboard-section">
+                        <h2 style="margin-bottom: 2rem;">Active <span class="gold-text">Matters.</span></h2>
+                        <div class="glass-card" style="padding: 0;">
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="border-bottom: 1px solid var(--border-glass);">
+                                        <th
+                                            style="padding: 1.5rem; text-align: left; color: var(--text-muted); font-size: 0.8rem;">
+                                            COLLECTION NAME</th>
+                                        <th
+                                            style="padding: 1.5rem; text-align: left; color: var(--text-muted); font-size: 0.8rem;">
+                                            CATEGORY</th>
+                                        <th
+                                            style="padding: 1.5rem; text-align: left; color: var(--text-muted); font-size: 0.8rem;">
+                                            STATUS</th>
+                                        <th
+                                            style="padding: 1.5rem; text-align: right; color: var(--text-muted); font-size: 0.8rem;">
+                                            ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid var(--border-glass);">
+                                        <td style="padding: 1.5rem; font-weight: 600;">The Aurelius Ring</td>
+                                        <td style="padding: 1.5rem; color: var(--text-muted);">Bridal Suite</td>
+                                        <td style="padding: 1.5rem;"><span
+                                                style="color: #4ade80; background: rgba(74, 222, 128, 0.1); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem;">ON
+                                                TRACK</span></td>
+                                        <td style="padding: 1.5rem; text-align: right;"><button class="btn-magnetic"
+                                                style="padding: 0.5rem 1rem; font-size: 0.7rem;">VIEW</button></td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border-glass);">
+                                        <td style="padding: 1.5rem; font-weight: 600;">Solar Flare Necklace</td>
+                                        <td style="padding: 1.5rem; color: var(--text-muted);">High Jewelry</td>
+                                        <td style="padding: 1.5rem;"><span
+                                                style="color: #fbbf24; background: rgba(251, 191, 36, 0.1); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem;">CURATION</span>
+                                        </td>
+                                        <td style="padding: 1.5rem; text-align: right;"><button class="btn-magnetic"
+                                                style="padding: 0.5rem 1rem; font-size: 0.7rem;">VIEW</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 1.5rem; font-weight: 600;">Lunar Phase Bracelet</td>
+                                        <td style="padding: 1.5rem; color: var(--text-muted);">Bespoke Artistry</td>
+                                        <td style="padding: 1.5rem;"><span
+                                                style="color: var(--text-muted); background: rgba(255, 255, 255, 0.1); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem;">PENDING</span>
+                                        </td>
+                                        <td style="padding: 1.5rem; text-align: right;"><button class="btn-magnetic"
+                                                style="padding: 0.5rem 1rem; font-size: 0.7rem;">VIEW</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+
+                    </section>
+
+                    <!-- SECTION: PENDING TASKS -->
+                    <section id="pending-tasks" class="dashboard-section">
+                        <h2 style="margin-bottom: 2rem;">Design <span class="gold-text">Milestones.</span></h2>
+                        <div class="grid-asymmetric"
+                            style="margin-top: 0; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                            <div class="glass-card"
+                                style="padding: 2rem; display: flex; align-items: center; gap: 1.5rem;">
+                                <input type="checkbox"
+                                    style="width: 20px; height: 20px; accent-color: var(--primary-1);">
+                                <div>
+                                    <div style="font-weight: 600; margin-bottom: 0.3rem;">Review Design Sketch</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">Due: Today 5:00 PM</div>
+                                </div>
+                            </div>
+                            <div class="glass-card"
+                                style="padding: 2rem; display: flex; align-items: center; gap: 1.5rem;">
+                                <input type="checkbox"
+                                    style="width: 20px; height: 20px; accent-color: var(--primary-1);">
+                                <div>
+                                    <div style="font-weight: 600; margin-bottom: 0.3rem;">Sign Commission Agreement
+                                    </div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">Due: Tomorrow</div>
+                                </div>
+                            </div>
+                            <div class="glass-card"
+                                style="padding: 2rem; display: flex; align-items: center; gap: 1.5rem;">
+                                <input type="checkbox"
+                                    style="width: 20px; height: 20px; accent-color: var(--primary-1);">
+                                <div>
+                                    <div style="font-weight: 600; margin-bottom: 0.3rem;">Finalize Gem Selection</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">Due: Jan 24</div>
+                                </div>
+                            </div>
+                            <div class="glass-card"
+                                style="padding: 2rem; display: flex; align-items: center; gap: 1.5rem;">
+                                <input type="checkbox"
+                                    style="width: 20px; height: 20px; accent-color: var(--primary-1);">
+                                <div>
+                                    <div style="font-weight: 600; margin-bottom: 0.3rem;">Team Meeting</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">Due: Jan 25</div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </section>
+
+                    <!-- SECTION: CALENDAR -->
+                    <section id="calendar" class="dashboard-section">
+                        <h2 style="margin-bottom: 2rem;">Viewing <span class="gold-text">Calendar.</span></h2>
+                        <div class="glass-card" style="padding: 3rem; text-align: center;">
+                            <div class="calendar-week-header"
+                                style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 1rem; margin-bottom: 2rem;">
+                                <div style="color: var(--text-muted); font-size: 0.8rem;">SUN</div>
+                                <div style="color: var(--text-muted); font-size: 0.8rem;">MON</div>
+                                <div style="color: var(--text-muted); font-size: 0.8rem;">TUE</div>
+                                <div style="color: var(--text-muted); font-size: 0.8rem;">WED</div>
+                                <div style="color: var(--text-muted); font-size: 0.8rem;">THU</div>
+                                <div style="color: var(--text-muted); font-size: 0.8rem;">FRI</div>
+                                <div style="color: var(--text-muted); font-size: 0.8rem;">SAT</div>
+                            </div>
+                            <div class="calendar-days-grid"
+                                style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 1rem;">
+                                <!-- Simple Calendar Grid Simulation -->
+                                <div
+                                    style="padding: 1.5rem; background: rgba(255,255,255,0.01); border-radius: 8px; opacity: 0.5;">
+                                    28</div>
+                                <div
+                                    style="padding: 1.5rem; background: rgba(255,255,255,0.01); border-radius: 8px; opacity: 0.5;">
+                                    29</div>
+                                <div
+                                    style="padding: 1.5rem; background: rgba(255,255,255,0.01); border-radius: 8px; opacity: 0.5;">
+                                    30</div>
+                                <div style="padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: 8px;">1
+                                </div>
+                                <div style="padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: 8px;">2
+                                </div>
+                                <div
+                                    style="padding: 1.5rem; background: rgba(197, 160, 89, 0.2); border: 1px solid var(--primary-1); border-radius: 8px; color: var(--primary-1); font-weight: 700;">
+                                    3</div>
+                                <div style="padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: 8px;">4
+                                </div>
+                                <!-- Next Row -->
+                                <div style="padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: 8px;">5
+                                </div>
+                                <div style="padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: 8px;">6
+                                </div>
+                                <div style="padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: 8px;">7
+                                </div>
+                                <div style="padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: 8px;">8
+                                </div>
+                                <div style="padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: 8px;">9
+                                </div>
+                                <div style="padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: 8px;">10
+                                </div>
+                                <div style="padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: 8px;">11
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </section>
+
+                    <!-- SECTION: SETTINGS -->
+                    <section id="settings" class="dashboard-section">
+                        <h2 style="margin-bottom: 2rem;">Account <span class="gold-text">Settings.</span></h2>
+                        <div class="glass-card" style="padding: 2rem;">
+                            <h3 style="margin-bottom: 1rem;">Profile Information</h3>
+                            <div style="margin-bottom: 1rem;">
+                                <label style="display: block; color: var(--text-muted); margin-bottom: 0.5rem;">Email
+                                    Notification</label>
+                                <input type="checkbox" checked> Receive case updates
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <label
+                                    style="display: block; color: var(--text-muted); margin-bottom: 0.5rem;">Two-Factor
+                                    Authentication</label>
+                                <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Enable
+                                    2FA</button>
+                            </div>
+                        </div>
+
+
+                    </section>
+
+
+                    <!-- SECTION: DOCUMENTS -->
+                    <section id="documents" class="dashboard-section">
+                        <h2 style="margin-bottom: 2rem;">Collection <span class="gold-text">Certifications.</span></h2>
+                        <div class="glass-card" style="padding: 3rem;">
+                            <h3 style="margin-bottom: 2rem;">Secure <span class="gold-text">Certifications.</span></h3>
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="text-align: left; border-bottom: 1px solid var(--border-glass);">
+                                        <th
+                                            style="padding: 1rem 0; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">
+                                            File Name</th>
+                                        <th
+                                            style="padding: 1rem 0; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">
+                                            Category</th>
+                                        <th
+                                            style="padding: 1rem 0; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">
+                                            Date</th>
+                                        <th
+                                            style="padding: 1rem 0; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;">
+                                            Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom: 1px solid var(--border-glass);">
+                                        <td style="padding: 1.5rem 0; font-weight: 600;"><i class="far fa-file-pdf"
+                                                style="margin-right: 10px; color: #ff5f5f;"></i>
+                                            Aurelius_Appraisal_Final.pdf
+                                        </td>
+                                        <td style="padding: 1.5rem 0;">Bridal</td>
+                                        <td style="padding: 1.5rem 0;">Oct 24, 2025</td>
+                                        <td style="padding: 1.5rem 0;"><span
+                                                style="color: #4ade80; background: rgba(74, 222, 128, 0.1); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem;">VERIFIED</span>
+                                        </td>
+                                    </tr>
+                                    <tr style="border-bottom: 1px solid var(--border-glass);">
+                                        <td style="padding: 1.5rem 0; font-weight: 600;"><i class="far fa-file-word"
+                                                style="margin-right: 10px; color: #5fafff;"></i>
+                                            Solar_flare_Sketch_v3.docx
+                                        </td>
+                                        <td style="padding: 1.5rem 0;">High Jewelry</td>
+                                        <td style="padding: 1.5rem 0;">Oct 22, 2025</td>
+                                        <td style="padding: 1.5rem 0;"><span
+                                                style="color: #fbbf24; background: rgba(251, 191, 36, 0.1); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem;">REVIEWING</span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 1.5rem 0; font-weight: 600;"><i class="far fa-file-excel"
+                                                style="margin-right: 10px; color: #4ade80;"></i>
+                                            Gemstone_Origin_Report.xlsx
+                                        </td>
+                                        <td style="padding: 1.5rem 0;">Provenance</td>
+                                        <td style="padding: 1.5rem 0;">Oct 20, 2025</td>
+                                        <td style="padding: 1.5rem 0;"><span
+                                                style="color: var(--text-muted); background: rgba(148, 163, 184, 0.1); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem;">PENDING</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- SECTION: ANALYTICS HUB -->
+                        <section id="analytics" class="dashboard-section">
+                            <h2 style="margin-bottom: 2.5rem;">Tactical <span class="gold-text">Intelligence.</span>
+                            </h2>
+                            <div class="res-grid-2" style="gap: 2rem;">
+                                <div class="glass-card"
+                                    style="padding: 1.5rem; min-height: 400px; display: flex; flex-direction: column;">
+                                    <div style="flex: 1;"><canvas id="userChart1"></canvas></div>
+                                    <p
+                                        style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                                        Cumulative portfolio value tracking over the fiscal quarter.</p>
+                                </div>
+                                <div class="glass-card"
+                                    style="padding: 1.5rem; min-height: 400px; display: flex; flex-direction: column;">
+                                    <div style="flex: 1;"><canvas id="userChart2"></canvas></div>
+                                    <p
+                                        style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                                        Weekly active hours logged by master artisans.</p>
+                                </div>
+                                <div class="glass-card"
+                                    style="padding: 1.5rem; min-height: 400px; display: flex; flex-direction: column;">
+                                    <div style="flex: 1;"><canvas id="userChart3"></canvas></div>
+                                    <p
+                                        style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                                        Distribution of high-value assets across categories.</p>
+                                </div>
+                                <div class="glass-card"
+                                    style="padding: 1.5rem; min-height: 400px; display: flex; flex-direction: column;">
+                                    <div style="flex: 1;"><canvas id="userChart4"></canvas></div>
+                                    <p
+                                        style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                                        Real-time alignment of artisan intuition and market demand.</p>
+                                </div>
+                                <div class="glass-card"
+                                    style="padding: 1.5rem; min-height: 400px; display: flex; flex-direction: column;">
+                                    <div style="flex: 1;"><canvas id="userChart5"></canvas></div>
+                                    <p
+                                        style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                                        Heatmap of global inquiry volume by major hub.</p>
+                                </div>
+                                <div class="glass-card"
+                                    style="padding: 1.5rem; min-height: 400px; display: flex; flex-direction: column;">
+                                    <div style="flex: 1;"><canvas id="userChart6"></canvas></div>
+                                    <p
+                                        style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                                        Tidal influence correlation with gemological stability.</p>
+                                </div>
+                                <div class="glass-card"
+                                    style="padding: 1.5rem; min-height: 400px; display: flex; flex-direction: column;">
+                                    <div style="flex: 1;"><canvas id="userChart7"></canvas></div>
+                                    <p
+                                        style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                                        Quarterly client engagement and request metrics.</p>
+                                </div>
+                                <div class="glass-card"
+                                    style="padding: 1.5rem; min-height: 400px; display: flex; flex-direction: column;">
+                                    <div style="flex: 1;"><canvas id="userChart8"></canvas></div>
+                                    <p
+                                        style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                                        Sentiment analysis index relative to global luxury trends.</p>
+                                </div>
+                                <div class="glass-card"
+                                    style="padding: 1.5rem; min-height: 400px; display: flex; flex-direction: column;">
+                                    <div style="flex: 1;"><canvas id="userChart9"></canvas></div>
+                                    <p
+                                        style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                                        Workflow progress from raw material to verified piece.</p>
+                                </div>
+                                <div class="glass-card"
+                                    style="padding: 1.5rem; min-height: 400px; display: flex; flex-direction: column;">
+                                    <div style="flex: 1;"><canvas id="userChart10"></canvas></div>
+                                    <p
+                                        style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                                        Multi-factor risk assessment for current portfolio.</p>
+                                </div>
+                                <div class="glass-card"
+                                    style="padding: 1.5rem; min-height: 400px; display: flex; flex-direction: column;">
+                                    <div style="flex: 1;"><canvas id="userChart11"></canvas></div>
+                                    <p
+                                        style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                                        Intraday fluctuation tracking for bullion and stones.</p>
+                                </div>
+                                <div class="glass-card"
+                                    style="padding: 1.5rem; min-height: 400px; display: flex; flex-direction: column;">
+                                    <div style="flex: 1;"><canvas id="userChart12"></canvas></div>
+                                    <p
+                                        style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                                        Brand resonance across verified digital channels.</p>
+                                </div>
+                                <div class="glass-card"
+                                    style="padding: 1.5rem; min-height: 400px; display: flex; flex-direction: column;">
+                                    <div style="flex: 1;"><canvas id="userChart13"></canvas></div>
+                                    <p
+                                        style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                                        System liveliness and real-time data throughput.</p>
+                                </div>
+                                <div class="glass-card"
+                                    style="padding: 1.5rem; min-height: 400px; display: flex; flex-direction: column;">
+                                    <div style="flex: 1;"><canvas id="userChart14"></canvas></div>
+                                    <p
+                                        style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                                        Client material choice distribution for bespoke orders.</p>
+                                </div>
+                                <div class="glass-card"
+                                    style="padding: 1.5rem; min-height: 400px; grid-column: span 2; display: flex; flex-direction: column;">
+                                    <div style="flex: 1;"><canvas id="userChart15"></canvas></div>
+                                    <p
+                                        style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                                        Cyclic market alignment prediction model.</p>
+                                </div>
+                            </div>
+                        </section>
+                    </section>
+                </div> <!-- End Content Wrapper -->
+
+                <!-- Footer -->
+                <!-- Unified Premium Footer -->
+
+            </div> <!-- End Dashboard Wrapper -->
+        </div>
+    </div>
+    </div>
+    </div>
+    </div>
+    <script src="main.js"></script>
+    <script>
+        function showSection(sectionId, linkElement) {
+            // Scroll to selected section with offset for fixed navbar
+            const element = document.getElementById(sectionId);
+            const navbarHeight = 60;
+            const elementPosition = element.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - navbarHeight;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+
+            // Update sidebar active state
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            linkElement.classList.add('active');
+
+            // Close sidebar on mobile
+            if (window.innerWidth <= 1050) {
+                const sidebar = document.querySelector('.dashboard-sidebar');
+                if (sidebar.classList.contains('active')) {
+                    toggleSidebar();
+                }
+            }
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.dashboard-sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (!sidebar || !overlay) return;
+
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+        }
+    </script>
+</body>
+
+</html>
